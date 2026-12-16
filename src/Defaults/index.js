@@ -9,7 +9,7 @@ import { Browsers } from '@whiskeysockets/baileys';
 export const LIBRARY_NAME = 'nulxzy';
 export const LIBRARY_VERSION = '1.0.1';
 export const DEFAULT_NEWSLETTER_JID = '120363412529752846@newsletter';
-export const NULXZY_CREDIT = 'Thanks for using Nulxzy Bail — Credit: @nulxzy';
+export const NULXZY_CREDIT = 'NulXzy X Baileys';
 export const DEFAULT_SESSION_DIR = process.env.NULXZY_SESSION_DIR || './session';
 export const DEFAULT_RECONNECT_DELAY_MS = 2000;
 export const DEFAULT_CONNECTION_CONFIG = Object.freeze({

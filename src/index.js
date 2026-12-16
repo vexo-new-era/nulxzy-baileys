@@ -1,3 +1,4 @@
+
 import makeWASocket, {
   DisconnectReason,
   useMultiFileAuthState
@@ -6,6 +7,34 @@ import DEFAULT_CONNECTION_CONFIG, {
   DEFAULT_NEWSLETTER_JID,
   NULXZY_CREDIT
 } from './Defaults/index.js';
+
+const CYAN = '\x1b[36m';
+const RESET = '\x1b[0m';
+
+console.log(CYAN + `
+███╗   ██╗██╗   ██╗██╗     ██╗  ██╗███████╗██╗   ██╗
+████╗  ██║██║   ██║██║     ╚██╗██╔╝╚══███╔╝╚██╗ ██╔╝
+██╔██╗ ██║██║   ██║██║      ╚███╔╝   ███╔╝  ╚████╔╝
+██║╚██╗██║██║   ██║██║      ██╔██╗  ███╔╝    ╚██╔╝
+██║ ╚████║╚██████╔╝███████╗██╔╝ ██╗███████╗   ██║
+╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝
+
+██████╗  █████╗ ██╗██╗     ███████╗██╗   ██╗███████╗
+██╔══██╗██╔══██╗██║██║     ██╔════╝╚██╗ ██╔╝██╔════╝
+██████╔╝███████║██║██║     █████╗   ╚████╔╝ ███████╗
+██╔══██║██╔══██║██║██║     ██╔══╝    ╚██╔╝  ╚════██║
+██████╔╝██║  ██║██║███████╗███████╗   ██║   ███████║
+╚═════╝ ╚═╝  ╚═╝╚═╝╚══════╝╚══════╝   ╚═╝   ╚══════╝
+
+              NULXZY BAILEYS
+          Thanks for using my bail
+
+          DEVELOPER : @nulxzy
+
+          CREDIT    : ${NULXZY_CREDIT}
+` + RESET);
+
+/** Create a Nulxzy socket using the Baileys transport implementation. */
 
 console.log(`[Nulxzy] ${NULXZY_CREDIT}`);
 
