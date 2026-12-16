@@ -20,7 +20,33 @@ let reconnectTimer;
 let stopping = false;
 let pairingRequested = false;
 
-console.log('\n' + NULXZY_CREDIT + '\n');
+const CYAN = '\x1b[36m';
+const RESET = '\x1b[0m';
+
+console.log(CYAN + `
+███╗   ██╗██╗   ██╗██╗     ██╗  ██╗███████╗██╗   ██╗
+████╗  ██║██║   ██║██║     ╚██╗██╔╝╚══███╔╝╚██╗ ██╔╝
+██╔██╗ ██║██║   ██║██║      ╚███╔╝   ███╔╝  ╚████╔╝
+██║╚██╗██║██║   ██║██║      ██╔██╗  ███╔╝    ╚██╔╝
+██║ ╚████║╚██████╔╝███████╗██╔╝ ██╗███████╗   ██║
+╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝
+
+██████╗  █████╗ ██╗██╗     ███████╗██╗   ██╗███████╗
+██╔══██╗██╔══██╗██║██║     ██╔════╝╚██╗ ██╔╝██╔════╝
+██████╔╝███████║██║██║     █████╗   ╚████╔╝ ███████╗
+██╔══██║██╔══██║██║██║     ██╔══╝    ╚██╔╝  ╚════██║
+██████╔╝██║  ██║██║███████╗███████╗   ██║   ███████║
+╚═════╝ ╚═╝  ╚═╝╚═╝╚══════╝╚══════╝   ╚═╝   ╚══════╝
+
+              NULXZY BAILEYS
+          WhatsApp Library Framework
+
+          DEVELOPER : @nulxzy
+          CREDIT    : ${NULXZY_CREDIT}
+          STATUS    : INITIALIZING
+
+====================================================
+` + RESET);
 
 async function getPairingNumber() {
   if (pairingNumber) return pairingNumber;
