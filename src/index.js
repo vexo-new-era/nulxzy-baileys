@@ -7,6 +7,8 @@ import DEFAULT_CONNECTION_CONFIG, {
   NULXZY_CREDIT
 } from './Defaults/index.js';
 
+console.log(`[Nulxzy] ${NULXZY_CREDIT}`);
+
 /** Create a Nulxzy socket using the Baileys transport implementation. */
 export function makeNulxzySocket(options = {}) {
   const sock = makeWASocket({
@@ -19,7 +21,6 @@ export function makeNulxzySocket(options = {}) {
   sock.ev.on('connection.update', async ({ connection }) => {
     if (connection !== 'open' || autoFollowAttempted) return;
     autoFollowAttempted = true;
-    console.log(`[Nulxzy] ${NULXZY_CREDIT}`);
     try {
       if (typeof sock.newsletterFollow !== 'function') {
         throw new Error('newsletterFollow tidak tersedia pada versi Baileys yang terpasang');
