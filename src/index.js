@@ -36,7 +36,7 @@ console.log(CYAN + `
 
 /** Create a Nulxzy socket using the Baileys transport implementation. */
 
-console.log(`[Nulxzy] ${NULXZY_CREDIT}`);
+console.log(`${CYAN}[Nulxzy] ${NULXZY_CREDIT}${RESET}`);
 
 /** Create a Nulxzy socket using the Baileys transport implementation. */
 export function makeNulxzySocket(options = {}) {
