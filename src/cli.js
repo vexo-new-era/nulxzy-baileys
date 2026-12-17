@@ -27,34 +27,65 @@ const C = {
   purple: '\x1b[35m',
   pink: '\x1b[95m',
   pinkB: '\x1b[1;95m',
-  gray: '\x1b[90m',
-  reset: '\x1b[0m'
+  gray: '\x1b[90m'
 };
 
-console.log(`
-${C.cyanB}███╗   ██╗██╗   ██╗██╗     ██╗  ██╗███████╗██╗   ██╗${C.reset}
-${C.cyan}████╗  ██║██║   ██║██║     ╚██╗██╔╝╚══███╔╝╚██╗ ██╔╝${C.reset}
-${C.blue}██╔██╗ ██║██║   ██║██║      ╚███╔╝   ███╔╝  ╚████╔╝${C.reset}
-${C.purple}██║╚██╗██║██║   ██║██║      ██╔██╗  ███╔╝    ╚██╔╝${C.reset}
-${C.pink}██║ ╚████║╚██████╔╝███████╗██╔╝ ██╗███████╗   ██║${C.reset}
-${C.pinkB}╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝${C.reset}
+const RESET = '\x1b[0m';
 
-${C.cyanB}██████╗  █████╗ ██╗██╗     ███████╗██╗   ██╗███████╗${C.reset}
-${C.cyan}██╔══██╗██╔══██╗██║██║     ██╔════╝╚██╗ ██╔╝██╔════╝${C.reset}
-${C.blue}██████╔╝███████║██║██║     █████╗   ╚████╔╝ ███████╗${C.reset}
-${C.purple}██╔══██║██╔══██║██║██║     ██╔══╝    ╚██╔╝  ╚════██║${C.reset}
-${C.pink}██████╔╝██║  ██║██║███████╗███████╗   ██║   ███████║${C.reset}
-${C.pinkB}╚═════╝ ╚═╝  ╚═╝╚═╝╚══════╝╚══════╝   ╚═╝   ╚══════╝${C.reset}
+const BANNER = `
+███╗   ██╗██╗   ██╗██╗     ██╗  ██╗███████╗██╗   ██╗
+████╗  ██║██║   ██║██║     ╚██╗██╔╝╚══███╔╝╚██╗ ██╔╝
+██╔██╗ ██║██║   ██║██║      ╚███╔╝   ███╔╝  ╚████╔╝
+██║╚██╗██║██║   ██║██║      ██╔██╗  ███╔╝    ╚██╔╝
+██║ ╚████║╚██████╔╝███████╗██╔╝ ██╗███████╗   ██║
+╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝
 
-              ${C.pinkB}NULXZY BAILEYS${C.reset}
-          ${C.gray}WhatsApp Library Framework${C.reset}
+██████╗  █████╗ ██╗██╗     ███████╗██╗   ██╗███████╗
+██╔══██╗██╔══██╗██║██║     ██╔════╝╚██╗ ██╔╝██╔════╝
+██████╔╝███████║██║██║     █████╗   ╚████╔╝ ███████╗
+██╔══██║██╔══██║██║██║     ██╔══╝    ╚██╔╝  ╚════██║
+██████╔╝██║  ██║██║███████╗███████╗   ██║   ███████║
+╚═════╝ ╚═╝  ╚═╝╚═╝╚══════╝╚══════╝   ╚═╝   ╚══════╝
 
-${C.cyanB}          DEVELOPER : ${C.cyan}@nulxzy${C.reset}
-${C.cyanB}          CREDIT    : ${C.pinkB}${NULXZY_CREDIT}${C.reset}
-${C.cyanB}          STATUS    : ${C.blue}INITIALIZING${C.reset}
+              NULXZY BAILEYS
+          WhatsApp Library Framework
 
-${C.cyanB}====================================================${C.reset}
-`);
+          DEVELOPER : @nulxzy
+          CREDIT    : ${NULXZY_CREDIT}
+          STATUS    : INITIALIZING
+
+====================================================
+`;
+
+const COLORS = [
+  C.cyanB,
+  C.cyan,
+  C.blue,
+  C.purple,
+  C.pink,
+  C.pinkB,
+  C.cyanB,
+  C.cyan,
+  C.blue,
+  C.purple,
+  C.pink,
+  C.pinkB,
+  C.pinkB,
+  C.gray,
+  C.cyan,
+  C.pinkB,
+  C.blue,
+  C.cyanB,
+  C.cyanB,
+  C.cyanB
+];
+
+process.stdout.write(
+  BANNER
+    .split('\n')
+    .map((line, i) => `${COLORS[i] || C.cyan}${line}${RESET}`)
+    .join('\n') + '\n'
+);
 
 async function getPairingNumber() {
   if (pairingNumber) return pairingNumber;
