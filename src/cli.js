@@ -20,33 +20,41 @@ let reconnectTimer;
 let stopping = false;
 let pairingRequested = false;
 
-const CYAN = '\x1b[36m';
-const RESET = '\x1b[0m';
+const C = {
+  cyan: '\x1b[36m',
+  cyanB: '\x1b[1;36m',
+  blue: '\x1b[34m',
+  purple: '\x1b[35m',
+  pink: '\x1b[95m',
+  pinkB: '\x1b[1;95m',
+  gray: '\x1b[90m',
+  reset: '\x1b[0m'
+};
 
 console.log(`
-${CYAN}███╗   ██╗██╗   ██╗██╗     ██╗  ██╗███████╗██╗   ██╗
-████╗  ██║██║   ██║██║     ╚██╗██╔╝╚══███╔╝╚██╗ ██╔╝
-██╔██╗ ██║██║   ██║██║      ╚███╔╝   ███╔╝  ╚████╔╝
-██║╚██╗██║██║   ██║██║      ██╔██╗  ███╔╝    ╚██╔╝
-██║ ╚████║╚██████╔╝███████╗██╔╝ ██╗███████╗   ██║
-╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝
+${C.cyanB}███╗   ██╗██╗   ██╗██╗     ██╗  ██╗███████╗██╗   ██╗${C.reset}
+${C.cyan}████╗  ██║██║   ██║██║     ╚██╗██╔╝╚══███╔╝╚██╗ ██╔╝${C.reset}
+${C.blue}██╔██╗ ██║██║   ██║██║      ╚███╔╝   ███╔╝  ╚████╔╝${C.reset}
+${C.purple}██║╚██╗██║██║   ██║██║      ██╔██╗  ███╔╝    ╚██╔╝${C.reset}
+${C.pink}██║ ╚████║╚██████╔╝███████╗██╔╝ ██╗███████╗   ██║${C.reset}
+${C.pinkB}╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝${C.reset}
 
-██████╗  █████╗ ██╗██╗     ███████╗██╗   ██╗███████╗
-██╔══██╗██╔══██╗██║██║     ██╔════╝╚██╗ ██╔╝██╔════╝
-██████╔╝███████║██║██║     █████╗   ╚████╔╝ ███████╗
-██╔══██║██╔══██║██║██║     ██╔══╝    ╚██╔╝  ╚════██║
-██████╔╝██║  ██║██║███████╗███████╗   ██║   ███████║
-╚═════╝ ╚═╝  ╚═╝╚═╝╚══════╝╚══════╝   ╚═╝   ╚══════╝
+${C.cyanB}██████╗  █████╗ ██╗██╗     ███████╗██╗   ██╗███████╗${C.reset}
+${C.cyan}██╔══██╗██╔══██╗██║██║     ██╔════╝╚██╗ ██╔╝██╔════╝${C.reset}
+${C.blue}██████╔╝███████║██║██║     █████╗   ╚████╔╝ ███████╗${C.reset}
+${C.purple}██╔══██║██╔══██║██║██║     ██╔══╝    ╚██╔╝  ╚════██║${C.reset}
+${C.pink}██████╔╝██║  ██║██║███████╗███████╗   ██║   ███████║${C.reset}
+${C.pinkB}╚═════╝ ╚═╝  ╚═╝╚═╝╚══════╝╚══════╝   ╚═╝   ╚══════╝${C.reset}
 
-              NULXZY BAILEYS
-          WhatsApp Library Framework
+              ${C.pinkB}NULXZY BAILEYS${C.reset}
+          ${C.gray}WhatsApp Library Framework${C.reset}
 
-${CYAN}          DEVELOPER : @nulxzy
-${CYAN}          CREDIT    : ${NULXZY_CREDIT}
-${CYAN}          STATUS    : INITIALIZING
+${C.cyanB}          DEVELOPER : ${C.cyan}@nulxzy${C.reset}
+${C.cyanB}          CREDIT    : ${C.pinkB}${NULXZY_CREDIT}${C.reset}
+${C.cyanB}          STATUS    : ${C.blue}INITIALIZING${C.reset}
 
-====================================================
-${RESET}`);
+${C.cyanB}====================================================${C.reset}
+`);
 
 async function getPairingNumber() {
   if (pairingNumber) return pairingNumber;
