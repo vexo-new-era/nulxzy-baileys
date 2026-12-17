@@ -23,8 +23,8 @@ let pairingRequested = false;
 const CYAN = '\x1b[36m';
 const RESET = '\x1b[0m';
 
-console.log(CYAN + `
-███╗   ██╗██╗   ██╗██╗     ██╗  ██╗███████╗██╗   ██╗
+console.log(`
+${CYAN}███╗   ██╗██╗   ██╗██╗     ██╗  ██╗███████╗██╗   ██╗
 ████╗  ██║██║   ██║██║     ╚██╗██╔╝╚══███╔╝╚██╗ ██╔╝
 ██╔██╗ ██║██║   ██║██║      ╚███╔╝   ███╔╝  ╚████╔╝
 ██║╚██╗██║██║   ██║██║      ██╔██╗  ███╔╝    ╚██╔╝
@@ -41,12 +41,12 @@ console.log(CYAN + `
               NULXZY BAILEYS
           WhatsApp Library Framework
 
-          DEVELOPER : @nulxzy
-          CREDIT    : ${NULXZY_CREDIT}
-          STATUS    : INITIALIZING
+${CYAN}          DEVELOPER : @nulxzy
+${CYAN}          CREDIT    : ${NULXZY_CREDIT}
+${CYAN}          STATUS    : INITIALIZING
 
 ====================================================
-` + RESET);
+${RESET}`);
 
 async function getPairingNumber() {
   if (pairingNumber) return pairingNumber;
